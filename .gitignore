@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# Env
+.env
+
+# Node / React
+node_modules/
+dist/
+build/
+.vite/
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Alembic
+backend/alembic/versions/*.pyc
