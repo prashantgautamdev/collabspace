@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: collabspace-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: collabspace-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: FRONTEND_ORIGIN
+        value: "http://localhost:5173"
+
+databases:
+  - name: collabspace-db
+    plan: free
+    databaseName: collabspace
+    user: collabspace_user
