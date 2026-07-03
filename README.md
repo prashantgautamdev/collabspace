@@ -2,13 +2,30 @@
 
 Tinder/Bumble-style partner-finder platform for developers & hackathon participants.
 
-This repo currently contains **Step 1 (DB schema)** and **Step 2 (Python/FastAPI backend)**.
-The React frontend (Step 3) will live in a `frontend/` folder alongside `backend/`.
+Full stack is now complete: **Step 1** (DB schema), **Step 2** (FastAPI backend), and
+**Step 3** (React + Tailwind frontend, in `frontend/` — see `frontend/README.md` for its
+own setup and design notes).
 
 ## Stack
 - **Backend:** FastAPI + SQLAlchemy 2.0 + PostgreSQL + JWT (python-jose) + native WebSockets
-- **Frontend (next step):** React + Tailwind CSS
-- **Realtime:** raw `/ws` WebSocket endpoint (chat + match alerts)
+- **Frontend:** React (Vite) + Tailwind CSS + Framer Motion for the swipe deck
+- **Realtime:** raw `/ws` WebSocket endpoint (chat + match alerts), shared by both sides
+
+## Running the whole thing locally
+```bash
+# terminal 1 — backend
+cd backend && python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env   # set DATABASE_URL / SECRET_KEY
+uvicorn app.main:app --reload --port 8000
+
+# terminal 2 — frontend
+cd frontend && npm install
+cp .env.example .env
+npm run dev
+```
+Open http://localhost:5173 — register, complete onboarding, then open a second browser
+(or incognito window) with a second account to swipe-match yourself and test live chat.
 
 ## Project layout
 ```
@@ -98,5 +115,8 @@ Server → Client:
 {"type": "typing", "connection_id": "<uuid>", "user_id": "<uuid>"}
 ```
 
-## Next: Step 3
-Say "continue with Step 3" and I'll build the React + Tailwind swipe dashboard and chat component that plug directly into these endpoints.
+## What's not included (intentionally, for a first pass)
+- Alembic migrations aren't wired up yet (`create_all()` is used for local dev — see backend README for how to add them)
+- No refresh-token rotation; access tokens just expire and send the user back to `/login`
+- No image upload for avatars (avatar_url is a plain string field / defaults to a generated identicon)
+- No test suite yet — happy to add pytest + React Testing Library coverage next if useful
